@@ -1,5 +1,22 @@
-include README.md
+include .codespell-ignore-words.txt
+include .editorconfig
+include .gitattributes
+include .gitignore
+include .pre-commit-config.yaml
+include .python-version
+include AGENTS.md
+include CODE_OF_CONDUCT.md
+include CONTRIBUTING.md
 include LICENSE
+include Makefile
+include README.md
+include SECURITY.md
+include uv.lock
+include zizmor.yml
+recursive-include .devcontainer *
+recursive-include .github *
+recursive-include docs *.md *.py Makefile
+recursive-include scripts *.py *.json
+recursive-include tests *.py
+# The model training notebooks and sample data are not shipped.
 recursive-exclude _notebooks *
-recursive-exclude docs *
-recursive-exclude .github *

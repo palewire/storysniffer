@@ -1,12 +1,17 @@
 """Test the module."""
 
+import pytest
+
 from storysniffer import StorySniffer
 
 
-def test_guess():
-    """Test guesses."""
-    client = StorySniffer()
-    func = client.guess
+@pytest.fixture(scope="module")
+def sniffer() -> StorySniffer:
+    return StorySniffer()
+
+
+def test_guess(sniffer):
+    func = sniffer.guess
 
     yes = "http://www.washingtonpost.com/investigations/us-intelligence-mining-data-from-nine-us-internet-companies-in-broad-secret-program/2013/06/06/3a0c0da8-cebf-11e2-8845-d970ccb04497_story.html"
     absolute_yes = "/investigations/us-intelligence-mining-data-from-nine-us-internet-companies-in-broad-secret-program/2013/06/06/3a0c0da8-cebf-11e2-8845-d970ccb04497_story.html"
@@ -35,3 +40,25 @@ def test_guess():
     assert func(
         "http://www.cnn.com/video/data/2.0/video/us/2014/07/23/hln-husband-emails-sex-spreadsheet.hln.html?hpt=hp_t4"
     )
+
+
+@pytest.mark.parametrize("url", ["", "   ", None])
+def test_guess_empty(sniffer, url):
+    assert sniffer.guess(url) is False
+
+
+def test_guess_with_text(sniffer):
+    url = "https://www.latimes.com/la-me-michael-jackson-dead26-2009jun26-story.html"
+    assert sniffer.guess(url, text="King of Pop is dead at 50")
+
+
+def test_tidy_text(sniffer):
+    assert sniffer.tidy_text("  <b>King</b>\n of\tPop  ") == "king ofpop"
+
+
+def test_models_are_packaged():
+    paths = [
+        StorySniffer.THIS_DIR / n
+        for n in ("path-and-text-model.skops", "path-only-model.skops")
+    ]
+    assert all(p.is_file() for p in paths)
