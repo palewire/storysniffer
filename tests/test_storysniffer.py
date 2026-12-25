@@ -62,3 +62,60 @@ def test_models_are_packaged():
         for n in ("path-and-text-model.skops", "path-only-model.skops")
     ]
     assert all(p.is_file() for p in paths)
+
+
+# Predictions recorded from the bundled models. If a dependency upgrade (scikit-learn,
+# skops, pandas) changes what the models say, this test fails and flags it.
+PATH_ONLY_EXPECTED = {
+    "https://www.nytimes.com/2024/05/01/us/politics/trump-trial-testimony.html": True,
+    "https://www.reuters.com/world/europe/ukraine-says-it-shot-down-drones-overnight-2024-05-01/": True,
+    "https://www.latimes.com/california/story/2024-05-01/wildfire-evacuations": True,
+    "https://www.nytimes.com/section/politics": False,
+    "https://example.com/about/": False,
+    "https://www.nbcnews.com/": False,
+    "https://www.chicagotribune.com/tag/weather/": False,
+    "https://www.cnn.com/login": False,
+}
+
+PATH_AND_TEXT_EXPECTED = [
+    ("http://www.latimes.com/opinion/", "Wildfire forces thousands to evacuate", False),
+    ("http://www.latimes.com/opinion/editorials/", "Read more", False),
+    (
+        "https://www.nytimes.com/2024/05/01/us/politics/trump-trial-testimony.html",
+        "King of Pop is dead at 50",
+        True,
+    ),
+    (
+        "https://www.espn.com/nfl/story/_/id/39999999/draft-picks-grades",
+        "Contact us",
+        True,
+    ),
+    (
+        "https://www.sfgate.com/bayarea/article/Bay-Area-storm-damage-19400000.php",
+        "Home",
+        False,
+    ),
+    (
+        "https://www.nbcnews.com/",
+        "Senate passes spending bill after late night vote",
+        False,
+    ),
+    ("https://www.example.org/events/annual-gala", "Home", False),
+    ("http://www.latimes.com/opinion/", "Contact us", False),
+    ("http://www.latimes.com/opinion/editorials/", "Privacy policy", False),
+    (
+        "https://www.nytimes.com/2024/05/01/us/politics/trump-trial-testimony.html",
+        "Wildfire forces thousands to evacuate",
+        True,
+    ),
+]
+
+
+@pytest.mark.parametrize(("url", "expected"), PATH_ONLY_EXPECTED.items())
+def test_recorded_path_only_predictions(sniffer, url, expected):
+    assert sniffer.guess(url) == expected
+
+
+@pytest.mark.parametrize(("url", "text", "expected"), PATH_AND_TEXT_EXPECTED)
+def test_recorded_path_and_text_predictions(sniffer, url, text, expected):
+    assert sniffer.guess(url, text=text) == expected

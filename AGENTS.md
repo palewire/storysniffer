@@ -25,7 +25,7 @@ change their behavior without a clear request.
 Dependencies are locked in `uv.lock`. Runtime dependencies (`tldextract`,
 `scikit-learn`, `skops`, `pandas`) go in `[project].dependencies`. Development,
 test, notebook and documentation tools go in `[dependency-groups]`. The package
-supports Python 3.11 to 3.14.
+supports Python 3.12 to 3.14.
 
 The version comes from git tags through `setuptools_scm`. Never edit a version
 number by hand, and never create tags or releases without human approval.
