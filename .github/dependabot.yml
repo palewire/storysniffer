@@ -19,6 +19,10 @@ updates:
     ignore:
       - dependency-name: "sphinx"
         versions: [">=9.2"]
+      # docutils comes in through Sphinx. Sphinx 9.1 needs docutils<0.23 on Python 3.12,
+      # so Dependabot's bump makes uv fall back to Sphinx 3.5.3. uv moves it when Sphinx
+      # moves. Remove this once we drop Python 3.12.
+      - dependency-name: "docutils"
 
   - package-ecosystem: "github-actions"
     directory: "/"
