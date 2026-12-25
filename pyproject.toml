@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "storysniffer"
 dynamic = ["version"]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = ["tldextract", "scikit-learn", "skops", "pandas"]
 authors = [{ name = "Ben Welsh", email = "b@palewi.re" }]
 description = "Inspect a URL and estimate if it contains a news story"
@@ -19,7 +19,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -83,7 +82,7 @@ version_scheme = "guess-next-dev"
 local_scheme = "no-local-version"
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py312"
 # The notebooks that trained the models are research scratch work, not packaged code.
 extend-exclude = ["_notebooks"]
 # pydoclint (DOC) rules are still in preview, so opt in to them by name only.
@@ -190,7 +189,7 @@ relative_files = true
 omit = ["*/__pycache__/*"]
 
 [tool.ty.environment]
-python-version = "3.11"
+python-version = "3.12"
 
 [tool.ty.src]
 include = ["storysniffer"]

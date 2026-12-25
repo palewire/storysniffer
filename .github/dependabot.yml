@@ -13,15 +13,12 @@ updates:
       python-dependencies:
         patterns: ["*"]
     # Dependabot pins each package to its newest release for every Python
-    # version at once. These releases dropped Python 3.11 and/or 3.12, so the pin
-    # cannot be resolved while we still support them. The lock file already holds
-    # the newer versions for the Pythons that can use them. Remove these once we
-    # drop the older Pythons.
+    # version at once. Sphinx 9.2 requires Python 3.13, so that pin cannot be
+    # resolved while we still support 3.12. The lock file already holds 9.2
+    # for the Pythons that can use it. Remove this once we drop Python 3.12.
     ignore:
-      - dependency-name: "scikit-learn"
-        versions: [">=1.10"]
       - dependency-name: "sphinx"
-        versions: [">=9.1"]
+        versions: [">=9.2"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
