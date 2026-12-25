@@ -8,14 +8,13 @@ updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "monthly"
-    groups:
-      python-dependencies:
-        patterns: ["*"]
-    # Dependabot pins each package to its newest release for every Python
-    # version at once. Sphinx 9.2 requires Python 3.13, so that pin cannot be
-    # resolved while we still support 3.12. The lock file already holds 9.2
-    # for the Pythons that can use it. Remove this once we drop Python 3.12.
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
     ignore:
       - dependency-name: "sphinx"
         versions: [">=9.2"]
@@ -23,6 +22,11 @@ updates:
       # so Dependabot's bump makes uv fall back to Sphinx 3.5.3. uv moves it when Sphinx
       # moves. Remove this once we drop Python 3.12.
       - dependency-name: "docutils"
+    # Major updates are left out, so each gets its own pull request.
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -31,6 +35,11 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
